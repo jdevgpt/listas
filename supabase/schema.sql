@@ -150,6 +150,11 @@ grant execute on function public.create_house(text, text) to authenticated;
 grant execute on function public.join_house(text, text)   to authenticated;
 grant execute on function public.leave_house(uuid)        to authenticated;
 
+-- ---------- Permisos de acceso (los proyectos nuevos no los dan solos) ---
+
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.houses, public.house_members, public.lists, public.items to authenticated;
+
 -- ---------- Seguridad (RLS) -------------------------------------------
 -- Solo ves y tocas las casas a las que te has unido con su código.
 
