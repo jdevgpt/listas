@@ -1,7 +1,7 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
 
-const APP_VERSION = '1.0.1';
+const APP_VERSION = '1.0.2';
 const BUCKET = 'fotos';
 const ICONS = ['🛒', '🥦', '🍎', '🥩', '🧴', '💊', '🐶', '🎁', '🧹', '🧺', '🔧', '🌱', '🏠', '👶', '📦', '🍷', '🎉', '✅'];
 

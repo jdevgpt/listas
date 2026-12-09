@@ -1,5 +1,5 @@
 // ListaCasa · service worker (funciona sin conexión y avisa de versiones nuevas)
-const VERSION = '1.0.1';
+const VERSION = '1.0.2';
 const CACHE = 'listacasa-' + VERSION;
 const SHELL = [
   './', 'index.html', 'styles.css', 'app.js', 'config.js', 'manifest.webmanifest',
@@ -8,7 +8,7 @@ const SHELL = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))));
 });
 
 self.addEventListener('activate', (e) => {
@@ -30,17 +30,29 @@ self.addEventListener('fetch', (e) => {
 
   if (url.origin === location.origin) {
     if (url.pathname.endsWith('version.json')) return; // siempre a la red
-    if (req.mode === 'navigate') {
-      e.respondWith(caches.match('index.html').then((r) => r || fetch(req)));
-      return;
-    }
-    e.respondWith(cacheFirst(req));
+    // primero la red (siempre lo último); si no hay conexión, la copia guardada
+    e.respondWith(networkFirst(req, req.mode === 'navigate' ? 'index.html' : null));
     return;
   }
   // librería de Supabase desde el CDN
   if (url.hostname === 'cdn.jsdelivr.net') e.respondWith(cacheFirst(req));
   // el resto (API de Supabase, fotos) va directo a la red
 });
+
+async function networkFirst(req, fallback) {
+  try {
+    const res = fallback ? await fetch(req) : await fetch(req, { cache: 'no-cache' });
+    if (res.ok) {
+      const c = await caches.open(CACHE);
+      c.put(fallback || req, res.clone());
+    }
+    return res;
+  } catch (err) {
+    const hit = await caches.match(fallback || req, { ignoreSearch: true });
+    if (hit) return hit;
+    throw err;
+  }
+}
 
 async function cacheFirst(req) {
   const hit = await caches.match(req, { ignoreSearch: true });
