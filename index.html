@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="head">
   <header class="topbar">
     <button id="houseBtn" class="house-btn" aria-label="Opciones de la casa">
       <img src="icons/icon.svg" alt="" class="logo">
@@ -25,12 +26,16 @@
 
   <nav id="tabs" class="tabs" aria-label="Listas"></nav>
 
-  <main id="main">
+  <div class="addwrap">
     <form id="addForm" class="addbar" autocomplete="off">
       <input id="addInput" type="text" placeholder="Añadir…" enterkeyhint="done" aria-label="Añadir">
       <button type="button" id="addPhotoBtn" class="icon-btn" aria-label="Añadir con foto">📷</button>
       <button type="submit" class="add-btn" aria-label="Añadir">＋</button>
     </form>
+  </div>
+  </div>
+
+  <main id="main">
     <section id="listArea"></section>
   </main>
 

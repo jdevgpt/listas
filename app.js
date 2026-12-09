@@ -1,7 +1,7 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
 
-const APP_VERSION = '1.0.2';
+const APP_VERSION = '1.1.0';
 const BUCKET = 'fotos';
 const ICONS = ['🛒', '🥦', '🍎', '🥩', '🧴', '💊', '🐶', '🎁', '🧹', '🧺', '🔧', '🌱', '🏠', '👶', '📦', '🍷', '🎉', '✅'];
 
@@ -514,7 +514,7 @@ function renderTabs() {
   const t = $('#tabs');
   t.innerHTML = sortedLists().map((l) => {
     const n = S.items.filter((i) => i.list_id === l.id && !i.done).length;
-    return `<button class="tab ${l.id === S.listId ? 'on' : ''}" data-list="${l.id}"><span>${esc(l.icon || '🛒')}</span>${esc(l.name)}${n ? ` <b>${n}</b>` : ''}</button>`;
+    return `<button class="tab ${l.id === S.listId ? 'on' : ''}" data-list="${l.id}"><span>${esc(l.icon || '🛒')}</span><span class="tname">${esc(l.name)}</span>${n ? ` <b>${n}</b>` : ''}</button>`;
   }).join('') + '<button class="tab add" data-act="newList">＋ Lista</button>';
   t.querySelector('.tab.on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
