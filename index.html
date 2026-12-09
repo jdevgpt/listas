@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ListaCasa</title>
+  <meta name="description" content="Listas de la compra y tareas de casa compartidas, en tiempo real">
+  <meta name="theme-color" content="#FBF8F1">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="preload" href="fonts/patrick-hand.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <button id="houseBtn" class="house-btn" aria-label="Opciones de la casa">
+      <img src="icons/icon.svg" alt="" class="logo">
+      <span id="houseName">ListaCasa</span>
+      <span class="caret">▾</span>
+    </button>
+    <span id="syncDot" class="sync" title="Sincronización"></span>
+  </header>
+
+  <nav id="tabs" class="tabs" aria-label="Listas"></nav>
+
+  <main id="main">
+    <form id="addForm" class="addbar" autocomplete="off">
+      <input id="addInput" type="text" placeholder="Añadir…" enterkeyhint="done" aria-label="Añadir">
+      <button type="button" id="addPhotoBtn" class="icon-btn" aria-label="Añadir con foto">📷</button>
+      <button type="submit" class="add-btn" aria-label="Añadir">＋</button>
+    </form>
+    <section id="listArea"></section>
+  </main>
+
+  <div id="screen" class="screen" hidden></div>
+
+  <div id="sheet" class="sheet" hidden>
+    <div class="sheet-backdrop" data-close></div>
+    <div class="sheet-panel" id="sheetPanel" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <div id="viewer" class="viewer" hidden><img alt=""></div>
+
+  <div id="offlineBanner" class="banner offline" hidden>Sin conexión · los cambios se enviarán al volver</div>
+  <div id="updateBanner" class="banner update" hidden>
+    <span>Hay una versión nueva</span>
+    <button id="updateBtn">Actualizar</button>
+  </div>
+  <div id="toast" class="toast" hidden></div>
+
+  <input type="file" id="filePick" accept="image/*" hidden>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
